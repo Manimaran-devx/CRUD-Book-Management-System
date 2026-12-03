@@ -32,44 +32,41 @@ home.html
 <!DOCTYPE html>
 <html>
 <head>
-<title>Book Management System</title>
-<style>
-body{font-family:Arial;background:#f2f2f2;margin:30px}
-h1{text-align:center;color:#333}
-.container{width:90%;margin:auto;background:white;padding:20px;border-radius:10px}
-table{width:100%;border-collapse:collapse;margin-top:20px}
-th,td{border:1px solid #ddd;padding:12px;text-align:center}
-th{background:#007bff;color:white}
-.add{display:inline-block;background:green;color:white;padding:10px 15px;text-decoration:none;border-radius:5px}
-.edit{color:blue}
-button{background:red;color:white;border:none;padding:7px 12px;cursor:pointer}
-</style>
+    <title>Book Management</title>
 </head>
 <body>
-<div class="container">
-<h1>Book Management System</h1>
-<a class="add" href="{% url 'add_book' %}">+ Add New Book</a>
-<table>
-<tr><th>ID</th><th>Book Title</th><th>Author</th><th>Price</th><th>Actions</th></tr>
-{% for book in books %}
-<tr>
-<td>{{ book.id }}</td>
-<td>{{ book.title }}</td>
-<td>{{ book.author }}</td>
-<td>₹{{ book.price }}</td>
-<td>
-<a class="edit" href="{% url 'edit_book' book.id %}">Edit Price</a>
-<form method="POST" action="{% url 'delete_book' book.id %}" style="display:inline">
-{% csrf_token %}
-<button type="submit">Delete</button>
-</form>
-</td>
-</tr>
-{% empty %}
-<tr><td colspan="5">No books available</td></tr>
-{% endfor %}
-</table>
-</div>
+    <h2>Book Management System</h2>
+
+    <a href="{% url 'add_book' %}">Add New Book</a>
+
+    <br><br>
+
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Price</th>
+            <th>Action</th>
+        </tr>
+
+        {% for book in books %}
+        <tr>
+            <td>{{ book.id }}</td>
+            <td>{{ book.title }}</td>
+            <td>{{ book.author }}</td>
+            <td>{{ book.price }}</td>
+            <td>
+                <a href="{% url 'edit_book' book.id %}">Edit</a>
+
+                <form action="{% url 'delete_book' book.id %}" method="POST">
+                    {% csrf_token %}
+                    <button type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
 </body>
 </html>
 ```
@@ -78,33 +75,44 @@ add_book.html
 <!DOCTYPE html>
 <html>
 <head>
-<title>Add New Book</title>
-<style>
-body{font-family:Arial;background:#f2f2f2}
-.container{width:400px;margin:80px auto;background:white;padding:25px;border-radius:10px}
-h1{text-align:center}
-input{width:95%;padding:10px;margin:10px 0}
-button{width:100%;padding:12px;background:green;color:white;border:none;cursor:pointer}
-a{display:block;text-align:center;margin-top:15px}
-</style>
+    <title>Book Management</title>
 </head>
 <body>
-<div class="container">
-<h1>Add New Book</h1>
-<form method="POST">
-{% csrf_token %}
-<label>Book Title</label>
-<input type="text" name="title" placeholder="Enter book title" required>
-<label>Author Name</label>
-<input type="text" name="author" placeholder="Enter author name" required>
-<label>Book Price</label>
-<input type="number" name="price" placeholder="Enter price" min="0" required>
-<button type="submit">Save Book</button>
-</form>
-<a href="{% url 'home' %}">Back to Home</a>
-</div>
+    <h2>Book Management System</h2>
+
+    <a href="{% url 'add_book' %}">Add New Book</a>
+
+    <br><br>
+
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Price</th>
+            <th>Action</th>
+        </tr>
+
+        {% for book in books %}
+        <tr>
+            <td>{{ book.id }}</td>
+            <td>{{ book.title }}</td>
+            <td>{{ book.author }}</td>
+            <td>{{ book.price }}</td>
+            <td>
+                <a href="{% url 'edit_book' book.id %}">Edit</a>
+
+                <form action="{% url 'delete_book' book.id %}" method="POST">
+                    {% csrf_token %}
+                    <button type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
 </body>
 </html>
+
 
 ```
 edit_book.html
@@ -112,34 +120,31 @@ edit_book.html
 <!DOCTYPE html>
 <html>
 <head>
-<title>Update Book Price</title>
-<style>
-body{font-family:Arial;background:#f2f2f2}
-.container{width:400px;margin:80px auto;background:white;padding:25px;border-radius:10px}
-h1{text-align:center}
-input{width:95%;padding:10px;margin:15px 0}
-button{width:100%;padding:12px;background:#007bff;color:white;border:none;cursor:pointer}
-a{display:block;text-align:center;margin-top:15px}
-</style>
+    <title>Edit Book</title>
 </head>
 <body>
-<div class="container">
-<h1>Update Book Price</h1>
-<h3>{{ book.title }}</h3>
-<p>Author: {{ book.author }}</p>
-<form method="POST">
-{% csrf_token %}
-<label>New Book Price</label>
-<input type="number" name="price" value="{{ book.price }}" min="0" required>
-<button type="submit">Update Price</button>
-</form>
-<a href="{% url 'home' %}">Back to Home</a>
-</div>
+    <h2>Update Book Price</h2>
+
+    <p>Book Name: {{ book.title }}</p>
+    <p>Author: {{ book.author }}</p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>New Price:</label>
+        <input type="number" name="price" value="{{ book.price }}" required>
+        <br><br>
+
+        <button type="submit">Update Price</button>
+    </form>
+
+    <br>
+    <a href="{% url 'home' %}">Back to Home</a>
 </body>
 </html>
 ```
 ## output
-![alt text](<Screenshot 2026-12-03 202523.png>)
+![alt text](<Screenshot 2026-12-03 210537.png>)
 **Expected Result:**
 
 A working Django MVT application that performs Create, Read, Update, and Delete operations on book records using Django ORM.

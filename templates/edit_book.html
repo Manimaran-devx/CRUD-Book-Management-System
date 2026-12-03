@@ -1,33 +1,25 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Update Book Price</title>
+    <title>Edit Book</title>
 </head>
 <body>
+    <h2>Update Book Price</h2>
 
-<h1>Update Book Price</h1>
+    <p>Book Name: {{ book.title }}</p>
+    <p>Author: {{ book.author }}</p>
 
-<h3>{{ book.title }}</h3>
+    <form method="POST">
+        {% csrf_token %}
 
-<form method="POST">
-    {% csrf_token %}
+        <label>New Price:</label>
+        <input type="number" name="price" value="{{ book.price }}" required>
+        <br><br>
 
-    <label>New Price:</label>
+        <button type="submit">Update Price</button>
+    </form>
 
-    <input type="number"
-           name="price"
-           value="{{ book.price }}"
-           min="0"
-           required>
-
-    <br><br>
-
-    <button type="submit">Update Price</button>
-</form>
-
-<br>
-
-<a href="{% url 'home' %}">Back to Home</a>
-
+    <br>
+    <a href="{% url 'home' %}">Back to Home</a>
 </body>
 </html>
